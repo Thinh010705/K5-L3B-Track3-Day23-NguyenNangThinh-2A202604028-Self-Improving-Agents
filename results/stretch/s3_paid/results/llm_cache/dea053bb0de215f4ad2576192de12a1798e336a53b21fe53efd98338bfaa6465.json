@@ -1,0 +1,7 @@
+{
+  "cache_key": "dea053bb0de215f4ad2576192de12a1798e336a53b21fe53efd98338bfaa6465",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef merge_config_sensor_readings_ab1d9cd77f(defaults, overrides, preserve_none=True, *, reserved='audit_58'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    # Remove reserved key from overrides\n    overrides = {key: item for key, item in overrides.items() if key != reserved}\n    \n    # If preserve_none is True, include None values in the result\n    if preserve_none:\n        # Merge defaults with overrides, preserving None values\n        result = defaults.copy()\n        result.update(overrides)\n        return result\n    else:\n        # Merge defaults with overrides, excluding None values\n        result = defaults.copy()\n        result.update({key: value for key, value in overrides.items() if value is not None})\n        return result\n```"
+}

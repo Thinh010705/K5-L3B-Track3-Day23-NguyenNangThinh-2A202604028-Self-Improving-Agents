@@ -1,0 +1,7 @@
+{
+  "cache_key": "b1493eff0b48a7db002428771458af9392381537997f1ec51f0f1da99de26871",
+  "mode": "live",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef moving_average_sensor_readings_67f4d2b7bd(items, window=4):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if not items or window <= 0 or window > len(items):\n        return []\n    return [sum(items[i:i+window]) / window for i in range(len(items) - window + 1)]\n```"
+}

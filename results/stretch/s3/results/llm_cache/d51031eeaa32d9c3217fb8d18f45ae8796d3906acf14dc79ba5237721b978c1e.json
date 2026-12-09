@@ -1,0 +1,7 @@
+{
+  "cache_key": "d51031eeaa32d9c3217fb8d18f45ae8796d3906acf14dc79ba5237721b978c1e",
+  "mode": "mock",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "mock",
+  "response": "```python\ndef round_money_orders_8efec29567(value, places=2, *, minor_floor='40.00'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if value == '': value = minor_floor\n    quantum = Decimal(10) ** -places\n    return Decimal(str(value)).quantize(quantum, rounding=ROUND_HALF_UP)\n```"
+}

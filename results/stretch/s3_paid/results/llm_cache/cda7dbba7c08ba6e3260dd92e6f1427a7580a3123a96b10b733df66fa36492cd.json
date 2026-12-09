@@ -1,0 +1,7 @@
+{
+  "cache_key": "cda7dbba7c08ba6e3260dd92e6f1427a7580a3123a96b10b733df66fa36492cd",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\nfrom datetime import datetime, timezone\n\ndef parse_ts_log_lines_72cdfc2e4b(value, separator='@23@'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    value = value.replace(separator, 'T', 1)\n    dt = datetime.fromisoformat(value.rstrip('Z'))\n    if dt.tzinfo is None:\n        dt = dt.replace(tzinfo=timezone.utc)\n    else:\n        dt = dt.astimezone(timezone.utc)\n    return dt\n```"
+}

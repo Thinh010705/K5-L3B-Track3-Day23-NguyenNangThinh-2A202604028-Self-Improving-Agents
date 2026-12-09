@@ -1,0 +1,7 @@
+{
+  "cache_key": "ae35784cf1234ac7fb121a057b4cac18d09882f87385af540236b1034b2a268a",
+  "mode": "live",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef chunk_invoices_f227677edf(items, size=3):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if items is None or size <= 0:\n        return []\n    if not items:\n        return []\n    return [list(items[i:i+size]) for i in range(0, len(items), size)]\n```"
+}

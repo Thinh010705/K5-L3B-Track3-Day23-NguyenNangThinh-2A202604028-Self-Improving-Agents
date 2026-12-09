@@ -1,0 +1,7 @@
+{
+  "cache_key": "425f0d5573aeec5b6a464301ef4ef5901398158feddadf50b5f63c67e10f0570",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef dedupe_orders_3c9820757d(items, reverse=False, *, ignored='reserved_44'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    seen = set()\n    result = []\n    for item in items:\n        if item == ignored:\n            continue\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    if reverse:\n        result.reverse()\n    return result\n```"
+}

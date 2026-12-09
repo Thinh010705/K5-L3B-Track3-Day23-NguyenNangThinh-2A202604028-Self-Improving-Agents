@@ -1,0 +1,7 @@
+{
+  "cache_key": "fcea74861df65c01c6a3f6f35d9fbab19aead577e1e171a6c67abec11e8b5da3",
+  "mode": "mock",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "mock",
+  "response": "```python\ndef parse_ts_log_lines_72cdfc2e4b(value, separator='@23@'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    value = value.replace(separator, 'T', 1)\n    stamp = datetime.fromisoformat(value)\n    if stamp.tzinfo is None: return stamp.replace(tzinfo=timezone.utc)\n    return stamp.astimezone(timezone.utc)\n```"
+}

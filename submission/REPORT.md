@@ -53,3 +53,25 @@ Chạy thật ở mode `mock`, mỗi thí nghiệm trong một bản sao workspa
 | S1 · Memory có hạn dùng (`results/s1_memory.json`) | drift: không memory 2/6, memory cũ 3/6, sau TTL 2/6. Bài đổi: `drift-chunk-d6efadae18` đạt khi còn memory cũ, trượt `edge_empty` sau TTL | Kết quả **ngược kỳ vọng**: memory cũ về `chunk` (từ dev, hết hạn) vẫn còn giúp ích dù hợp đồng drift đổi sang trả `[]` cho đầu vào rỗng. TTL đã xóa một bài học còn đúng một phần. Ở lượt đo này không thấy memory cũ làm hỏng bài; mock chỉ có 6 tác vụ drift nên kết luận yếu. |
 | S2 · Bẫy chọn ứng viên tốt nhất (`results/s2_search.json`) | 5 ứng viên trên val: 24, 26, 23, 21, 26/40. Chọn `s2_cand_2` (26/40 = 65 %). Kiểm lại trên val_b: 11/20 = 55 % (v0 trên val_b: 7/20 = 35 %). Mô phỏng: tỷ lệ thật 60 %, điểm cao nhất kỳ vọng 69,0 % | Điểm của bản được chọn giảm 10 pp từ val sang val_b, khớp hiện tượng winner's curse. Ứng viên vẫn hơn v0 trên val_b, nhưng val_b chỉ 20 bài nên chưa đủ để kết luận. |
 | S6 · Độ ổn định (`results/s6_reliability.json`) | 3 lượt val v0, mỗi lượt một workspace mới: 20, 20, 20/40. pass@3 = pass^3 = 0,5. Chuỗi tuần 94 → 91 → 84 → 79 %: cảnh báo tuần 3 và 4 (dưới 85 %) | Mock tất định nên pass@3 = pass^3. Cần chạy live để thấy dao động. |
+
+<!-- remaining-bonus:auto -->
+## Bổ sung S3, S4, S5
+
+Các số dưới đây sinh bởi `results/stretch/summarize_remaining.py` từ bằng chứng JSON; không chỉnh sửa bảng core hay kết quả chương trình.
+
+| Bài | Bằng chứng thực chạy | Kết quả |
+|---|---|---|
+| S3 · DSPy/GEPA | `qwen/qwen3-coder-30b-a3b-instruct`, optimizer live qua OpenRouter; GEPA 26 metric calls, 32 lần gọi kể cả callback, 26 đánh giá dev không trùng cache; 30 dòng usage DSPy riêng | Guard/lock đạt; gate live đủ 40 cặp: v0 30/40, v1 25/40; b=1, c=6, c_protected=1; Δpass=-12.50 pp, Δtoken=32.37%; **REJECT** |
+| S4 · Claude Code | `claude -p`, input chỉ có card dev và v0; phản hồi và diff nguyên gốc được lưu | Guard ok=False; **GUARD_REJECT**, REF_FROZEN; không chạy val |
+| S5 · Docker | CLI chạy fixture qua Docker và subprocess | Docker passed=True, subprocess passed=True, match=True; đã chạy `down` |
+
+S3 dự đoán Δpass=12.5 pp và Δtoken=15.0%; thực đo lần lượt -12.50 pp và 32.37%. Lý do gate: Tăng ròng b - c = -5 nhỏ hơn ngưỡng tối thiểu 4; Số bài bị làm hỏng c = 6 vượt ngưỡng tối đa 2; Hồi quy protected = 1 vượt ngưỡng 0; Tăng token 32.37% vượt ngưỡng 20%. Tổng chi phí ghi nhận trong ledger DSPy và repair của lượt hoàn thành: 0.010464780 USD. Flip theo nhóm lỗi: chunk: b=1, c=0; merge_config: b=0, c=1; moving_average: b=0, c=5. Các lượt lỗi/dở nằm riêng trong `.work/`, không được tính thành lượt hoàn thành. Usage DSPy tách riêng khỏi ledger core; cache không phát sinh token hay phí mới.
+
+Lượt trước giữ nguyên ở `results/stretch/s3/`: model `nvidia/nemotron-3.5-lightning:free`, gate mock, Δpass=10.00 pp, Δtoken=76.56%, REJECT. Hai lượt khác model và mode đo nên không quy chênh lệch kết quả cho riêng chất lượng proposer.
+
+GEPA chỉ dùng dev: 6 bài đầu theo ID cho đánh giá nội bộ và 14 bài còn lại cho phản tư. Hai tập này nhỏ và phân phối nhóm lỗi không đều; điểm nội bộ không phải bằng chứng độc lập. Proposer nhận card/tag, không nhận source val hay test chấm. Các chỉ dẫn mới là giả thuyết của model từ card/tag và v0; không coi chúng là quy tắc đúng cho mọi hàm. Val được đo live, một lượt ghép cặp; chưa đủ để kết luận độ ổn định qua nhiều lần chạy. Không sửa ứng viên sau khi đo, không release và giữ ACTIVE core ở v0. Nếu thử tiếp, dùng workspace mới và kiểm lại giả thuyết trên dev; không tối ưu tiếp từ kết quả val đã xem.
+
+S4 cho thấy card lỗi chưa đủ mô tả hợp đồng: Claude tự suy ra chunk rỗng phải trả `[]`, trái yêu cầu dev "Reject empty input". Diff còn nhắc "Hidden tests", bị guard chặn bằng `REF_FROZEN`. Giữ nguyên đề xuất này như một kết quả từ chối có bằng chứng, không sửa để vượt guard. Không có thống kê val S4 để so chất lượng với core.
+
+Bằng chứng: `results/s3_gepa.json`, `results/s3_usage.jsonl`, `results/stretch/s3_paid/`, `results/s4_claude_code.md`, `results/stretch/s4/`, `results/s5_sandbox.json`. Cách tái chạy: `results/stretch/REMAINING_BONUS.md`.
+<!-- /remaining-bonus:auto -->

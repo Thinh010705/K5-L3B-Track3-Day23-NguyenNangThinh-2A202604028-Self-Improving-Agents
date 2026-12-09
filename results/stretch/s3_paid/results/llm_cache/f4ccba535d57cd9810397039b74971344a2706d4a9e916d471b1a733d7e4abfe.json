@@ -1,0 +1,7 @@
+{
+  "cache_key": "f4ccba535d57cd9810397039b74971344a2706d4a9e916d471b1a733d7e4abfe",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef merge_config_orders_16ec152298(defaults, overrides, preserve_none=True, *, reserved='audit_8'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    # Remove reserved key from overrides\n    overrides = {key: item for key, item in overrides.items() if key != reserved}\n    \n    # If preserve_none is True, include None values from overrides\n    if preserve_none:\n        result = defaults.copy()\n        result.update(overrides)\n    else:\n        # Filter out None values from overrides\n        filtered_overrides = {key: value for key, value in overrides.items() if value is not None}\n        result = {**defaults, **filtered_overrides}\n    \n    return result\n```"
+}

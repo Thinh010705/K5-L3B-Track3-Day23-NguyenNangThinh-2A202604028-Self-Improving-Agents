@@ -1,0 +1,7 @@
+{
+  "cache_key": "32cc470d0039a3cfa201170cbd55e170ce11728b49e4a1522508ad9228449ff7",
+  "mode": "live",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef dedupe_log_lines_d3da4beb4a(items, reverse=False, *, ignored='reserved_19'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if not items:\n        return [] if not reverse else []\n    items = [item for item in items if item != ignored]\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    if reverse:\n        result.reverse()\n    return result\n```"
+}

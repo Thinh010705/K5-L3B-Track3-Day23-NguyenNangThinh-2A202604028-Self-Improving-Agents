@@ -1,0 +1,7 @@
+{
+  "cache_key": "d0f174379fe00998ce092bb234a0efc8361623427e6014cad87e69d47dcc3efd",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef paginate_orders_31c2e46cd0(items, offset=0, size=14):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if offset < 0:\n        raise ValueError(\"Negative offsets are invalid\")\n    if not items or offset >= len(items):\n        return []\n    return list(items[offset:offset + size])\n```"
+}

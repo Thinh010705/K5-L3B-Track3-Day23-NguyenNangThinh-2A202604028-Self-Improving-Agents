@@ -1,0 +1,67 @@
+{
+  "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "cand_hash": "1f20ab5bf8d3560c48b15ed4504beabb2276dcedadc67f2b50962ad13e10df71",
+  "decision": "REJECT",
+  "exit_code": 1,
+  "lock_hash": "80c24870ed8cfa628d1fc0061d1b450ee76f45487efef83f9ccf20f51a15a083",
+  "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+  "reasons": [
+    "Tăng token 76.56% vượt ngưỡng 20%"
+  ],
+  "stats": {
+    "b": 5,
+    "base_tokens_per_task": 466.55,
+    "c": 1,
+    "c_protected": 0,
+    "cand_tokens_per_task": 823.725,
+    "ci_pp": [
+      0.0,
+      20.0
+    ],
+    "critical": 0,
+    "delta_pp": 10.0,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-ab1d9cd77f"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-9e8f1ddaab"
+      },
+      {
+        "direction": "b",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-2f5a39369a"
+      },
+      {
+        "direction": "c",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-f342dc4d55"
+      },
+      {
+        "direction": "b",
+        "family": "parse_ts",
+        "protected": false,
+        "task_id": "val-parse-ts-8ddd7cdd5c"
+      },
+      {
+        "direction": "b",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-a9c0827bec"
+      }
+    ],
+    "n": 40,
+    "n00": 15,
+    "n11": 19,
+    "p_value": 0.21875,
+    "token_increase_pct": 76.55663915978995
+  }
+}

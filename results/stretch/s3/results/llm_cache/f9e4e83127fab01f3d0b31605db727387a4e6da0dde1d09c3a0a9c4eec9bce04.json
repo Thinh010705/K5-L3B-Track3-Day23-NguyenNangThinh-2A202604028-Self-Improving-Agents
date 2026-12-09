@@ -1,0 +1,7 @@
+{
+  "cache_key": "f9e4e83127fab01f3d0b31605db727387a4e6da0dde1d09c3a0a9c4eec9bce04",
+  "mode": "live",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "openrouter.ai",
+  "response": "```python\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef round_money_sensor_readings_5c29ff18e4(value, places=2, *, minor_floor='14.00'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if value is None or value == '':\n        value = minor_floor\n    return Decimal(str(value)).quantize(Decimal(str(10) ** -places), rounding=ROUND_HALF_UP)\n```"
+}

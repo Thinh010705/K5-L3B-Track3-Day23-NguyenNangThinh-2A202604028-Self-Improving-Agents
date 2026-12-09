@@ -1,0 +1,7 @@
+{
+  "cache_key": "c4398d925b7fe4f98fb2267bbc52cce36c0d12986a27ec54fb675aff8c5aabee",
+  "mode": "mock",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "mock",
+  "response": "```python\ndef paginate_invoices_f342dc4d55(items, offset=0, size=39):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if offset < 0: raise ValueError('offset')\n    return list(items[offset:offset+size])\n```"
+}

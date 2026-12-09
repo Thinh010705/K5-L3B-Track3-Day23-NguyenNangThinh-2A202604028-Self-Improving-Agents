@@ -1,0 +1,7 @@
+{
+  "cache_key": "07212d249e467198db754073e9f29da55fc08618929d7b1f854924032570dc19",
+  "mode": "mock",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "mock",
+  "response": "```python\ndef dedupe_orders_3c9820757d(items, reverse=False, *, ignored='reserved_44'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    items = [item for item in items if item != ignored]\n    return list(dict.fromkeys(items))[::-1] if reverse else list(dict.fromkeys(items))\n```"
+}

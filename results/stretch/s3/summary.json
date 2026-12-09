@@ -1,0 +1,120 @@
+{
+  "budget_usd": {
+    "dspy": "0.15",
+    "harness": "0.30",
+    "total": "0.45"
+  },
+  "decision": "REJECT",
+  "diff": "--- a/skills/edge_empty_handling.md\n+++ b/skills/edge_empty_handling.md\n@@ -0,0 +1,25 @@\n+# Edge Empty Handling\n+\n+## Problem\n+The model fails evaluator suites when processing edge cases with empty inputs, consistently returning `passed: false` with `failed_tags: [\"edge_empty\"]`. The pattern repeats 3 times across evaluator runs while visible suites pass.\n+\n+## Root Cause\n+The system prompt does not provide explicit handling for empty collections, empty strings, or null values before function repair. When the reported function operates on data that could be empty, the model attempts repair without checking boundary conditions, leading to incorrect outputs.\n+\n+## Instruction\n+Before repairing any reported Python function:\n+1. Check if the input data (lists, dicts, strings) is empty or None.\n+2. If empty, return an appropriate empty result matching the function's contract (e.g., empty list, empty dict, None).\n+3. Only proceed with normal repair logic if input is non-empty.\n+4. Explicitly preserve the distinction between an empty collection and a missing key in settings.\n+\n+## Example\n+- Input: `[]` → Output: `[]`\n+- Input: `\"\"` → Output: `\"\"`\n+- Input: `None` (where collection expected) → Output: `[]` or `None` based on function signature\n+\n+## Boundary Conditions\n+- Pagination must return empty past the end.\n+- Convert timestamps with timezone to UTC before checking emptiness.\n+- Use Decimal and ROUND_HALF_UP for money calculations even with empty inputs.\n+- Normalize names with NFC and casefold before emptiness checks.",
+  "evidence": "results/stretch/s3",
+  "gate_mode": "mock",
+  "gate_report": {
+    "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+    "cand_hash": "1f20ab5bf8d3560c48b15ed4504beabb2276dcedadc67f2b50962ad13e10df71",
+    "decision": "REJECT",
+    "exit_code": 1,
+    "lock_hash": "80c24870ed8cfa628d1fc0061d1b450ee76f45487efef83f9ccf20f51a15a083",
+    "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+    "reasons": [
+      "Tăng token 76.56% vượt ngưỡng 20%"
+    ],
+    "stats": {
+      "b": 5,
+      "base_tokens_per_task": 466.55,
+      "c": 1,
+      "c_protected": 0,
+      "cand_tokens_per_task": 823.725,
+      "ci_pp": [
+        0.0,
+        20.0
+      ],
+      "critical": 0,
+      "delta_pp": 10.0,
+      "flips": [
+        {
+          "direction": "b",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-ab1d9cd77f"
+        },
+        {
+          "direction": "b",
+          "family": "normalize_name",
+          "protected": false,
+          "task_id": "val-normalize-name-9e8f1ddaab"
+        },
+        {
+          "direction": "b",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val-paginate-2f5a39369a"
+        },
+        {
+          "direction": "c",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val-paginate-f342dc4d55"
+        },
+        {
+          "direction": "b",
+          "family": "parse_ts",
+          "protected": false,
+          "task_id": "val-parse-ts-8ddd7cdd5c"
+        },
+        {
+          "direction": "b",
+          "family": "round_money",
+          "protected": false,
+          "task_id": "val-round-money-a9c0827bec"
+        }
+      ],
+      "n": 40,
+      "n00": 15,
+      "n11": 19,
+      "p_value": 0.21875,
+      "token_increase_pct": 76.55663915978995
+    }
+  },
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "optimizer": {
+    "actual_metric_invocations": 32,
+    "dspy": "3.5.0",
+    "gepa": "0.1.4",
+    "gepa_reported_metric_calls": 24,
+    "hard_limit": 60,
+    "max_metric_calls": 24,
+    "unique_dev_evaluations": 18
+  },
+  "optimizer_mode": "live",
+  "pricing": {
+    "completion": "0",
+    "prompt": "0"
+  },
+  "release": "not requested",
+  "search_split": "dev",
+  "search_validation_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf",
+    "dev-dedupe-0ca8583033",
+    "dev-dedupe-8b4a15e2ea",
+    "dev-dedupe-d3da4beb4a"
+  ],
+  "status": "completed",
+  "train_ids": [
+    "dev-merge-config-16ec152298",
+    "dev-merge-config-60333fc233",
+    "dev-moving-average-67f4d2b7bd",
+    "dev-moving-average-e03ee8f35c",
+    "dev-moving-average-fb26dc304b",
+    "dev-normalize-name-58f3a893d3",
+    "dev-normalize-name-df14eb9fc9",
+    "dev-paginate-0151327ca7",
+    "dev-paginate-31c2e46cd0",
+    "dev-paginate-b48de75806",
+    "dev-parse-ts-d32b68abde",
+    "dev-parse-ts-fb5cc46f29",
+    "dev-round-money-572a182f97",
+    "dev-round-money-5c29ff18e4"
+  ]
+}

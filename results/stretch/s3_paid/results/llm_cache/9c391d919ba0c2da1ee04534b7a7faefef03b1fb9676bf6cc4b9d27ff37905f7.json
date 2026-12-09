@@ -1,0 +1,7 @@
+{
+  "cache_key": "9c391d919ba0c2da1ee04534b7a7faefef03b1fb9676bf6cc4b9d27ff37905f7",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef merge_config_orders_60333fc233(defaults, overrides, preserve_none=True, *, reserved='audit_16'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    overrides = {key: item for key, item in overrides.items() if key != reserved}\n    result = defaults.copy()\n    \n    for key, value in overrides.items():\n        if preserve_none or value is not None:\n            result[key] = value\n    \n    return result\n```"
+}

@@ -1,0 +1,9 @@
+{
+  "change_type": "add_skill",
+  "content": "When processing sequences or arrays, ensure that edge cases such as empty inputs, single elements, or boundary conditions are handled correctly. Pay special attention to:\n- Empty inputs should return appropriate default values or empty results\n- Single element inputs should be processed without index out of bounds errors\n- Boundary conditions like window sizes, pagination limits, and array indices must be validated\n- Special handling for None values versus missing keys in data structures\n\nExample: For a moving average function, if the input window is empty or the input array is empty, return an empty result. If the window size exceeds the array length, handle gracefully by returning partial results or appropriate error handling.",
+  "hypothesis": "Adding a skill focused on edge case handling will improve the system's ability to correctly process boundary conditions and empty inputs, which are currently failing in the 'edge_empty', 'edge_order', and 'edge_window' test cases.",
+  "predicted_delta_pp": 12.5,
+  "predicted_token_change_pct": 15.0,
+  "target_cluster": "edge_case_handling",
+  "target_file": "skills/edge_case_handling.md"
+}

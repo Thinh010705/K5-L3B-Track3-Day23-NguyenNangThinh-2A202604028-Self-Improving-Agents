@@ -1,0 +1,21 @@
+{
+  "core_evidence_unchanged_from_HEAD": true,
+  "frozen_ok": true,
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "s3_cache_usage_zero": true,
+  "s3_evidence": "results/stretch/s3_paid",
+  "s3_gate_recomputed_identically": true,
+  "s3_limit": 60,
+  "s3_lock_verified": true,
+  "s3_metric_invocations": 32,
+  "s3_metrics_dev_only": true,
+  "s3_mode": "live",
+  "s3_usage_matches_archive": true,
+  "secret_paths": [],
+  "submit_check": "SẴN SÀNG NỘP (không phải điểm chính thức)",
+  "tests_bonus": "4 passed",
+  "tests_lab": "74 passed",
+  "public_d_points": 85,
+  "public_d_max": 85,
+  "rule_violations": []
+}

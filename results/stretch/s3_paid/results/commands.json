@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "lock"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "command": [
+      "val",
+      "--version",
+      "v1"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "v0 val đạt 30/40\nv1 val đạt 25/40\n"
+  },
+  {
+    "command": [
+      "gate"
+    ],
+    "returncode": 1,
+    "stderr": "",
+    "stdout": "REJECT · Tăng ròng b - c = -5 nhỏ hơn ngưỡng tối thiểu 4 · Số bài bị làm hỏng c = 6 vượt ngưỡng tối đa 2 · Hồi quy protected = 1 vượt ngưỡng 0 · Tăng token 32.37% vượt ngưỡng 20%\n"
+  },
+  {
+    "command": [
+      "export-cache"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  }
+]

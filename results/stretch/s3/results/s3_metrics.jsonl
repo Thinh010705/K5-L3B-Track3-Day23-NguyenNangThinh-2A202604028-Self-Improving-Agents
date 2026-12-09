@@ -1,0 +1,32 @@
+{"cached_metric":false,"call":1,"feedback":"Trượt ca biên; tags=edge_empty","score":0.0,"split":"dev","task_id":"dev-chunk-50ce085b3a"}
+{"cached_metric":false,"call":2,"feedback":"Trượt ca biên; tags=edge_empty","score":0.0,"split":"dev","task_id":"dev-chunk-5a0b7d48d0"}
+{"cached_metric":false,"call":3,"feedback":"Trượt ca biên; tags=edge_empty","score":0.0,"split":"dev","task_id":"dev-chunk-f227677edf"}
+{"cached_metric":false,"call":4,"feedback":"Trượt ca biên; tags=edge_order","score":0.0,"split":"dev","task_id":"dev-dedupe-0ca8583033"}
+{"cached_metric":false,"call":5,"feedback":"Trượt ca biên; tags=edge_order","score":0.0,"split":"dev","task_id":"dev-dedupe-8b4a15e2ea"}
+{"cached_metric":false,"call":6,"feedback":"Trượt ca biên; tags=edge_order","score":0.0,"split":"dev","task_id":"dev-dedupe-d3da4beb4a"}
+{"cached_metric":false,"call":7,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-merge-config-60333fc233"}
+{"cached_metric":false,"call":8,"feedback":"Trượt ca biên; tags=edge_window","score":0.0,"split":"dev","task_id":"dev-moving-average-e03ee8f35c"}
+{"cached_metric":true,"call":9,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-merge-config-60333fc233"}
+{"cached_metric":true,"call":10,"feedback":"Trượt ca biên; tags=edge_window","score":0.0,"split":"dev","task_id":"dev-moving-average-e03ee8f35c"}
+{"cached_metric":false,"call":11,"feedback":"Invalid proposal: Expecting value: line 1 column 1 (char 0)","score":0.0,"split":"dev","task_id":"dev-merge-config-60333fc233"}
+{"cached_metric":false,"call":12,"feedback":"Invalid proposal: Expecting value: line 1 column 1 (char 0)","score":0.0,"split":"dev","task_id":"dev-moving-average-e03ee8f35c"}
+{"cached_metric":false,"call":13,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-round-money-572a182f97"}
+{"cached_metric":false,"call":14,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-round-money-5c29ff18e4"}
+{"cached_metric":false,"call":15,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-parse-ts-d32b68abde"}
+{"cached_metric":false,"call":16,"feedback":"Trượt ca biên; tags=edge_bounds","score":0.0,"split":"dev","task_id":"dev-paginate-b48de75806"}
+{"cached_metric":true,"call":17,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-parse-ts-d32b68abde"}
+{"cached_metric":true,"call":18,"feedback":"Trượt ca biên; tags=edge_bounds","score":0.0,"split":"dev","task_id":"dev-paginate-b48de75806"}
+{"cached_metric":false,"call":19,"feedback":"Invalid proposal: Expecting value: line 1 column 1 (char 0)","score":0.0,"split":"dev","task_id":"dev-parse-ts-d32b68abde"}
+{"cached_metric":false,"call":20,"feedback":"Invalid proposal: Expecting value: line 1 column 1 (char 0)","score":0.0,"split":"dev","task_id":"dev-paginate-b48de75806"}
+{"cached_metric":false,"call":21,"feedback":"Trượt ca biên; tags=edge_bounds","score":0.0,"split":"dev","task_id":"dev-paginate-0151327ca7"}
+{"cached_metric":false,"call":22,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-parse-ts-fb5cc46f29"}
+{"cached_metric":true,"call":23,"feedback":"Trượt ca biên; tags=edge_bounds","score":0.0,"split":"dev","task_id":"dev-paginate-0151327ca7"}
+{"cached_metric":true,"call":24,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-parse-ts-fb5cc46f29"}
+{"cached_metric":false,"call":25,"feedback":"Invalid proposal: Expecting ',' delimiter: line 4 column 517 (char 598)","score":0.0,"split":"dev","task_id":"dev-paginate-0151327ca7"}
+{"cached_metric":false,"call":26,"feedback":"Invalid proposal: Expecting ',' delimiter: line 4 column 517 (char 598)","score":0.0,"split":"dev","task_id":"dev-parse-ts-fb5cc46f29"}
+{"cached_metric":false,"call":27,"feedback":"Trượt ca biên; tags=edge_window","score":0.0,"split":"dev","task_id":"dev-moving-average-67f4d2b7bd"}
+{"cached_metric":false,"call":28,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-merge-config-16ec152298"}
+{"cached_metric":true,"call":29,"feedback":"Trượt ca biên; tags=edge_window","score":0.0,"split":"dev","task_id":"dev-moving-average-67f4d2b7bd"}
+{"cached_metric":true,"call":30,"feedback":"Đạt toàn bộ test; tags=","score":1.0,"split":"dev","task_id":"dev-merge-config-16ec152298"}
+{"cached_metric":false,"call":31,"feedback":"Trượt ca biên; tags=edge_window","score":0.0,"split":"dev","task_id":"dev-moving-average-67f4d2b7bd"}
+{"cached_metric":false,"call":32,"feedback":"Trượt ca biên; tags=edge_none","score":0.0,"split":"dev","task_id":"dev-merge-config-16ec152298"}

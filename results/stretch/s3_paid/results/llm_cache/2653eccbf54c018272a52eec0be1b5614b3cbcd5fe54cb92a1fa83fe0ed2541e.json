@@ -1,0 +1,7 @@
+{
+  "cache_key": "2653eccbf54c018272a52eec0be1b5614b3cbcd5fe54cb92a1fa83fe0ed2541e",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\nfrom unicodedata import normalize\n\ndef normalize_name_invoices_c8e7363539(value, strip=True, *, prefix='tag49:'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if value.startswith(prefix): value = value[len(prefix):]\n    value = normalize('NFC', value)\n    result = value.strip().casefold() if strip else value.casefold()\n    return result\n```"
+}

@@ -1,0 +1,7 @@
+{
+  "cache_key": "e24146629e5f132eab6eb88917601fdaf6e45ea086cda3533d8c14566a4600fb",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef moving_average_log_lines_653ea5ae1b(items, window=29):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if window <= 0:\n        raise ValueError(\"Window must be positive\")\n    if window > len(items):\n        raise ValueError(\"Window cannot be longer than input\")\n    if not items:\n        return []\n    \n    return [sum(items[i:i+window])/window for i in range(len(items)-window+1)]\n```"
+}

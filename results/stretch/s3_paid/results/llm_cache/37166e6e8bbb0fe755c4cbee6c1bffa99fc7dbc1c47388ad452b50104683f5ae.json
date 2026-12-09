@@ -1,0 +1,7 @@
+{
+  "cache_key": "37166e6e8bbb0fe755c4cbee6c1bffa99fc7dbc1c47388ad452b50104683f5ae",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef round_money_orders_1df8f3af68(value, places=2, *, minor_floor='24.00'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if value == '': \n        value = minor_floor\n    return Decimal(str(value)).quantize(Decimal('0.1') ** places, rounding=ROUND_HALF_UP)\n```"
+}

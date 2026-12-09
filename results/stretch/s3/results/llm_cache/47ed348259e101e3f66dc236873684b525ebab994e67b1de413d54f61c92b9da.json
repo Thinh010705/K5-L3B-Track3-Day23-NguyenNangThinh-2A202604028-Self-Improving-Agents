@@ -1,0 +1,7 @@
+{
+  "cache_key": "47ed348259e101e3f66dc236873684b525ebab994e67b1de413d54f61c92b9da",
+  "mode": "live",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "openrouter.ai",
+  "response": "```python\nfrom datetime import datetime, timezone\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef parse_ts_invoices_fb5cc46f29(value, separator='@13@'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if not value:\n        return datetime(1, 1, 1, tzinfo=timezone.utc)\n    value = value.replace(separator, 'T', 1)\n    dt = datetime.fromisoformat(value.rstrip('Z'))\n    if dt.tzinfo is None:\n        dt = dt.replace(tzinfo=timezone.utc)\n    else:\n        dt = dt.astimezone(timezone.utc)\n    return dt\n```"
+}

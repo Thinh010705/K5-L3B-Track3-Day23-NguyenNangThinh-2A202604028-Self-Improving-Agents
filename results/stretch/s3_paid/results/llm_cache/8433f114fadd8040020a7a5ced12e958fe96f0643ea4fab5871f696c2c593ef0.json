@@ -1,0 +1,7 @@
+{
+  "cache_key": "8433f114fadd8040020a7a5ced12e958fe96f0643ea4fab5871f696c2c593ef0",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef chunk_invoices_5a0b7d48d0(items, size=19):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if not items or size <= 0:\n        raise ValueError(\"Empty input or nonpositive size\")\n    \n    result = []\n    for i in range(0, len(items), size):\n        result.append(list(items[i:i+size]))\n    \n    return result\n```"
+}

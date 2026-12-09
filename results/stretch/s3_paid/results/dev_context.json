@@ -1,0 +1,154 @@
+{
+  "cards": [
+    {
+      "count": 3,
+      "events": [
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        }
+      ],
+      "key": "chunk:edge_empty"
+    },
+    {
+      "count": 3,
+      "events": [
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        }
+      ],
+      "key": "dedupe:edge_order"
+    },
+    {
+      "count": 3,
+      "events": [
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ],
+          "passed": false,
+          "suite": "evaluator"
+        },
+        {
+          "attempt": 1,
+          "failed_tags": [],
+          "passed": true,
+          "suite": "visible"
+        }
+      ],
+      "key": "moving_average:edge_window"
+    }
+  ],
+  "config": {
+    "memory.jsonl": "",
+    "skills/README.md": "Tệp kỹ năng mô tả các quy tắc sửa lỗi có thể dùng lại cho từng họ tác vụ.\n",
+    "system_prompt.md": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\n"
+  },
+  "split": "dev"
+}

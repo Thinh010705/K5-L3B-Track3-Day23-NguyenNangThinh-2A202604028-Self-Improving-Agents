@@ -1,0 +1,5 @@
+[
+  {
+    "self": "Propose one focused configuration change using only dev cards and baseline config.\nReturn a JSON object with exactly: change_type, target_file, content,\ntarget_cluster, hypothesis, predicted_delta_pp, predicted_token_change_pct.\nchange_type is edit_prompt, add_skill or add_memory. edit_prompt replaces\nall of system_prompt.md. add_skill creates skills/<name>.md. add_memory\nappends 1-5 JSONL objects to memory.jsonl. Predictions are finite numbers.\nEach added instruction must follow from dev evidence in the input.\nPrefer a short add_skill focused on one failure family."
+  }
+]

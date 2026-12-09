@@ -1,0 +1,76 @@
+{
+  "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "cand_hash": "2bab8db91536d10515a8808142a4fab22127a4b07c922290748962d1e07d8a9f",
+  "decision": "REJECT",
+  "exit_code": 1,
+  "lock_hash": "48cf4fae1087739659d92e70ce1103cb880433bc7c47831ae55deab50e345814",
+  "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+  "reasons": [
+    "Tăng ròng b - c = -5 nhỏ hơn ngưỡng tối thiểu 4",
+    "Số bài bị làm hỏng c = 6 vượt ngưỡng tối đa 2",
+    "Hồi quy protected = 1 vượt ngưỡng 0",
+    "Tăng token 32.37% vượt ngưỡng 20%"
+  ],
+  "stats": {
+    "b": 1,
+    "base_tokens_per_task": 466.65,
+    "c": 6,
+    "c_protected": 1,
+    "cand_tokens_per_task": 617.7,
+    "ci_pp": [
+      -22.5,
+      -2.5
+    ],
+    "critical": 0,
+    "delta_pp": -12.5,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-aca6163b3d"
+      },
+      {
+        "direction": "c",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-42f448b180"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": false,
+        "task_id": "val-moving-average-238dbf7b4a"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": false,
+        "task_id": "val-moving-average-5a4990d9b5"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": true,
+        "task_id": "val-moving-average-653ea5ae1b"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": false,
+        "task_id": "val-moving-average-6936d479a1"
+      },
+      {
+        "direction": "c",
+        "family": "moving_average",
+        "protected": false,
+        "task_id": "val-moving-average-9d10f19117"
+      }
+    ],
+    "n": 40,
+    "n00": 9,
+    "n11": 24,
+    "p_value": 0.125,
+    "token_increase_pct": 32.369013179042106
+  }
+}

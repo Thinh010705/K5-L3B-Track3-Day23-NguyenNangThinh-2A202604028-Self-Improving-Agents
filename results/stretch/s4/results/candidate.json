@@ -1,0 +1,11 @@
+{
+  "change_type": "edit_prompt",
+  "content": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nPassing the visible example is not enough. Hidden tests check edge cases, so check these before you answer:\n- Chunking: an empty input must return an empty list ([]), not [[]], and must not raise. Do not emit empty trailing chunks.\n- Deduplication: keep the first occurrence of each item and keep the original input order. Do not use set() or sorted() to build the result.\n- Moving average or other sliding windows: handle a window larger than the input, a window equal to the input length, and a window of 1 or less exactly as the issue states. Produce one value per full window (len - window + 1 values, or none). Never index past the end.\nBefore you answer, mentally run the function on the empty input and on the smallest and largest boundary inputs.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\n",
+  "edited_by_human": false,
+  "hypothesis": "In all 9 dev failures the visible tests passed on attempt 1 but the evaluator failed on one hidden edge tag: an empty chunk input, the order of deduplicated items, or a moving-average window boundary. The current prompt only says to review boundaries in general terms. Adding one concrete rule for each failing family, plus a final mental check on empty and boundary inputs, should fix these hidden-test failures without changing visible behaviour.",
+  "predicted_delta_pp": 6,
+  "predicted_token_change_pct": 4,
+  "target_cluster": "chunk:edge_empty, dedupe:edge_order, moving_average:edge_window",
+  "target_file": "system_prompt.md",
+  "used_example": false
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "command": [
+      "lock"
+    ],
+    "returncode": 2,
+    "stderr": "CHƯA ĐẠT · Guard từ chối: REF_FROZEN\n",
+    "stdout": ""
+  }
+]

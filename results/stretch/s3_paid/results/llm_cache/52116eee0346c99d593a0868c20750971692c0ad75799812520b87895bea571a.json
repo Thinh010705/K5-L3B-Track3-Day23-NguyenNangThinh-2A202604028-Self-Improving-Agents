@@ -1,0 +1,7 @@
+{
+  "cache_key": "52116eee0346c99d593a0868c20750971692c0ad75799812520b87895bea571a",
+  "mode": "live",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef moving_average_log_lines_653ea5ae1b(items, window=29):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if not items or window <= 0 or window > len(items):\n        return []\n    return [sum(items[i:i+window])/window for i in range(len(items)-window+1)]\n```"
+}

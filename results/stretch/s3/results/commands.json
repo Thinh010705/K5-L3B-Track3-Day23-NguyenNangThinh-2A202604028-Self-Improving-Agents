@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "lock"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "command": [
+      "val",
+      "--version",
+      "v1"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "v0 val đạt 20/40\nv1 val đạt 24/40\n"
+  },
+  {
+    "command": [
+      "gate"
+    ],
+    "returncode": 1,
+    "stderr": "",
+    "stdout": "REJECT · Tăng token 76.56% vượt ngưỡng 20%\n"
+  },
+  {
+    "command": [
+      "export-cache"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "cache_key": "56efce9bb97bb887080f90e77c0d8fcb96166b7fcb8c0afeb497defd622ac3a8",
+  "mode": "live",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "openrouter.ai",
+  "response": "```python\ndef merge_config_orders_16ec152298(defaults, overrides, preserve_none=True, *, reserved='audit_8'):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    if not overrides:\n        return dict(defaults)\n    overrides = {key: item for key, item in overrides.items() if key != reserved}\n    result = {**defaults, **{key: value for key, value in overrides.items() if value is not None or preserve_none}}\n    if not preserve_none:\n        result = {k: v for k, v in result.items() if v is not None}\n    return result\n```"
+}

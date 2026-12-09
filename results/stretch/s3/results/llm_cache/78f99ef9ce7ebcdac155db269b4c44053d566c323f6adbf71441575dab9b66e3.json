@@ -1,0 +1,7 @@
+{
+  "cache_key": "78f99ef9ce7ebcdac155db269b4c44053d566c323f6adbf71441575dab9b66e3",
+  "mode": "mock",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "mock",
+  "response": "```python\ndef moving_average_log_lines_6936d479a1(items, window=61):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    return [sum(items[i:i+window])/window for i in range(len(items)-window+1)]\n```"
+}

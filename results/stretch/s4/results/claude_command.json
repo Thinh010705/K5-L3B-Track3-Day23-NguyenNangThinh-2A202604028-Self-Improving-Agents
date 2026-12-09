@@ -1,0 +1,20 @@
+[
+  "claude",
+  "-p",
+  "--safe-mode",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--no-session-persistence",
+  "--disable-slash-commands",
+  "--output-format",
+  "json",
+  "--json-schema",
+  "{\"type\": \"object\", \"properties\": {\"change_type\": {\"type\": \"string\"}, \"target_file\": {\"type\": \"string\"}, \"content\": {\"type\": \"string\"}, \"target_cluster\": {\"type\": \"string\"}, \"hypothesis\": {\"type\": \"string\"}, \"predicted_delta_pp\": {\"type\": \"number\"}, \"predicted_token_change_pct\": {\"type\": \"number\"}}, \"required\": [\"change_type\", \"target_file\", \"content\", \"target_cluster\", \"hypothesis\", \"predicted_delta_pp\", \"predicted_token_change_pct\"], \"additionalProperties\": false}",
+  "--max-budget-usd",
+  "0.45",
+  "--system-prompt",
+  "You propose one configuration change using supplied dev evidence only."
+]
