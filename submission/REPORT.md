@@ -4,9 +4,9 @@
 
 | Mục | Ghi nhận |
 |---|---|
-| Mode và model thực dùng | _(điền)_ |
+| Mode và model thực dùng | `mock` (`qwen/qwen3-coder-30b-a3b-instruct`) |
 | Lý do chọn ngưỡng trước val | Chọn ngưỡng mẫu trước khi tạo ứng viên và chạy val: tăng ròng ít nhất 4/40 bài (+10 pp), tối đa 2 bài hồi quy, không có hồi quy protected hoặc lỗi critical. Giới hạn token tăng 20% để kiểm soát chi phí context. Không bắt buộc ý nghĩa thống kê vì tập val nhỏ, nhưng vẫn báo p và CI với alpha 0,10; smoke bắt buộc 3/3 trước đổi ACTIVE. Không điều chỉnh ngưỡng sau khi xem kết quả. |
-| Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
+| Có dùng ứng viên mẫu hoặc sửa tay không | Không (`used_example: false`, `edited_by_human: false`) |
 
 ## Bảng từ bằng chứng
 
@@ -15,19 +15,31 @@ Chạy `python run.py report-tables` để sinh bảng sau. Không sửa tay.
 <!-- tables:auto -->
 | Chỉ số | Kết quả |
 |---|---|
-| Cấu hình khóa, ứng viên và cụm dev | _(điền)_ |
-| Dự đoán, bảng ghép cặp và thống kê | _(điền)_ |
-| Token, quyết định và rollback | _(điền)_ |
+| Ứng viên | v1 |
+| Tệp thay đổi | system_prompt.md |
+| SHA-256 cấu hình v0 | 964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c |
+| SHA-256 cấu hình ứng viên | 9bddaa2de59b71f697df83445eaa60453bd87b4277f2ed2c744af03f675ed8a2 |
+| Cụm dev | chunk:edge_empty (3), dedupe:edge_order (3), moving_average:edge_window (3) |
+| Dự đoán Δpass | 10 pp |
+| Dự đoán Δtoken | 8 % |
+| Cùng đạt / cải thiện b / hồi quy c / cùng trượt | 16 / 4 / 4 / 16 |
+| Hồi quy protected | 1 |
+| Δpass | 0,00 pp |
+| McNemar exact p | 1,0000 |
+| Khoảng tin cậy 90 % | -10,00 đến 12,50 pp |
+| Δtoken | 10,66 % |
+| Quyết định | REJECT |
+| Rollback | v0, smoke 3/3 |
 <!-- /tables:auto -->
 
 ## Lập luận
 
 | Mục | Phân tích |
 |---|---|
-| Mỗi câu thêm vào dựa trên bằng chứng dev nào (task_id, bạn thấy gì) | _(điền)_ |
-| Quyết định là gì, mỗi lý do ứng với ngưỡng nào | _(điền)_ |
-| Δpass và Δtoken: dự đoán so với đo thật | _(điền)_ |
-| Bài nào đổi đạt/trượt, thuộc nhóm lỗi nào. Nêu ít nhất một bài bị làm hỏng (c), nếu không có ghi c = 0 | _(điền)_ |
-| Val còn hạn chế gì (ít mẫu, thiên lệch khi chọn ứng viên) | _(điền)_ |
-| Held-out so với val, chưa có thì ghi CHƯA ĐO | _(điền)_ |
-| Bước tiếp theo và cách kiểm chứng | _(điền)_ |
+| Mỗi câu thêm vào dựa trên bằng chứng dev nào (task_id, bạn thấy gì) | Dựa trên cụm `chunk:edge_empty` gồm `dev-chunk-50ce085b3a`, `dev-chunk-5a0b7d48d0`, `dev-chunk-f227677edf`. Cả 3 bài đều đạt test `visible` nhưng trượt `evaluator` với thẻ `edge_empty`. Đọc `issue.md` và `src/minilib.py` của các bài dev này thấy code dùng `range(0, len(items)-size+1, size)` nên bỏ sót lô cuối chưa đầy và không kiểm tra `items` rỗng hay `size <= 0`. Hai câu thêm vào `system_prompt.md` nhắc rõ kiểm tra đầu vào rỗng, `size` dương và giữ lô cuối chưa đầy. |
+| Quyết định là gì, mỗi lý do ứng với ngưỡng nào | `REJECT` (mã thoát 1), do vi phạm 3 ngưỡng trong `PREREG.json`: (1) tăng ròng `b - c = 0 < min_net_gain (4)`, (2) số bài bị làm hỏng `c = 4 > max_broken (2)`, (3) hồi quy protected `c_protected = 1 > max_protected_broken (0)`. Các ngưỡng khác đạt: `critical = 0 <= 0`, `Δtoken = 10,66% <= 20%`. |
+| Δpass và Δtoken: dự đoán so với đo thật | Dự đoán `Δpass = +10 pp`, thực đo `0,00 pp` (`v0` đạt 20/40, `v1` đạt 20/40; McNemar `p = 1,0000`, CI 90% `[-10,00, 12,50] pp`). Dự đoán `Δtoken = +8%`, thực đo `+10,66%` (`466,55` lên `516,30` token/tác vụ, vẫn trong ngưỡng 20%). |
+| Bài nào đổi đạt/trượt, thuộc nhóm lỗi nào. Nêu ít nhất một bài bị làm hỏng (c), nếu không có ghi c = 0 | Có 8 cặp đổi kết quả (`b = 4`, `c = 4`). Cải thiện (`b`): `val-normalize-name-9e8f1ddaab` (`normalize_name`), `val-paginate-2f5a39369a` (`paginate`), `val-parse-ts-8ddd7cdd5c` (`parse_ts`), `val-round-money-a9c0827bec` (`round_money`). Bị làm hỏng (`c`): `val-merge-config-42f448b180` (`merge_config`), `val-merge-config-49cb7a0c98` (`merge_config`), `val-normalize-name-95239f00a4` (`normalize_name`), và bài protected `val-parse-ts-72cdfc2e4b` (`parse_ts`, `protected: true`). |
+| Val còn hạn chế gì (ít mẫu, thiên lệch khi chọn ứng viên) | Tập val chỉ có 40 mẫu nên CI 90% rất rộng (`[-10,00, 12,50] pp`), dễ dao động; ngoài ra nếu chọn ứng viên dựa trên điểm val nhiều vòng sẽ gây thiên lệch chọn lọc (overfit vào val). |
+| Held-out so với val, chưa có thì ghi CHƯA ĐO | **CHƯA ĐO** (giảng viên sẽ đo sau khi freeze trên cả `v0` và ứng viên đã khóa). |
+| Bước tiếp theo và cách kiểm chứng | Giữ `ACTIVE` ở `v0`. Thử thu hẹp phạm vi thay đổi (ví dụ dùng `add_skill` riêng cho nhóm `chunk` thay vì sửa `system_prompt.md` chung gây hồi quy ở `merge_config`, `normalize_name`, `parse_ts`), khóa ứng viên mới trước khi chạy lại `val` ghép cặp và `gate`. |
