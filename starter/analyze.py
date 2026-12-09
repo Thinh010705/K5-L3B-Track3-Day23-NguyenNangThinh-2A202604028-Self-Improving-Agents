@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import json
 
 
 class SplitError(ValueError):
@@ -23,7 +24,18 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = []
+    with open(path, encoding="utf-8") as source:
+        for line in source:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if not isinstance(row, dict):
+                raise ValueError("Trace row must be a JSON object")
+            if row.get("split") != "dev":
+                raise SplitError("Only dev traces are allowed")
+            rows.append(row)
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +50,30 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size must be at least 1")
+    groups = {}
+    for row in rows:
+        if row.get("split") != "dev":
+            raise SplitError("Only dev traces are allowed")
+        if row.get("passed") is not False or not row.get("failed_tags"):
+            continue
+        key = f'{row["family"]}:{row["failed_tags"][0]}'
+        cluster = groups.setdefault(key, Cluster(key, [], []))
+        task_id = row["task_id"]
+        if task_id not in cluster.task_ids:
+            cluster.task_ids.append(task_id)
+        for event in row.get("events", []):
+            if event.get("type") == "test_result":
+                evidence = {"task_id": task_id, "split": "dev", "event": event}
+                if evidence not in cluster.evidence:
+                    cluster.evidence.append(evidence)
+    result = []
+    for key in sorted(groups):
+        cluster = groups[key]
+        cluster.task_ids.sort()
+        cluster.evidence.sort(key=lambda item: (
+            item["task_id"], json.dumps(item["event"], sort_keys=True)))
+        if len(cluster.task_ids) >= min_size and len(cluster.evidence) >= 2:
+            result.append(cluster)
+    return result
