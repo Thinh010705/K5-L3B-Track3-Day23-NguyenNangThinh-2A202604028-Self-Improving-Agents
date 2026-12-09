@@ -1,0 +1,70 @@
+{
+  "experiment": "S6_reliability_and_drift",
+  "mode": "mock",
+  "run_conditions": [
+    {
+      "run": 1,
+      "version": "v0",
+      "split": "val",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 20,
+      "total": 40
+    },
+    {
+      "run": 2,
+      "version": "v0",
+      "split": "val",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 20,
+      "total": 40
+    },
+    {
+      "run": 3,
+      "version": "v0",
+      "split": "val",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "passed": 20,
+      "total": 40
+    }
+  ],
+  "pass_at_3": 0.5,
+  "pass_all_3": 0.5,
+  "weekly_series": [
+    {
+      "week": 1,
+      "rate": 0.94,
+      "alert": false
+    },
+    {
+      "week": 2,
+      "rate": 0.91,
+      "alert": false
+    },
+    {
+      "week": 3,
+      "rate": 0.84,
+      "alert": true
+    },
+    {
+      "week": 4,
+      "rate": 0.79,
+      "alert": true
+    }
+  ],
+  "alerted_weeks": [
+    {
+      "week": 3,
+      "rate": 0.84,
+      "alert": true
+    },
+    {
+      "week": 4,
+      "rate": 0.79,
+      "alert": true
+    }
+  ],
+  "note": "Ở mode mock kết quả tất định nên pass@3 = pass^3. Ở mode live có dao động ngẫu nhiên giữa các lượt thì pass@3 thường cao hơn pass^3."
+}

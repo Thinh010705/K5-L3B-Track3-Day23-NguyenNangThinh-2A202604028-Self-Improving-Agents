@@ -1,0 +1,55 @@
+{
+  "experiment": "S2_winners_curse",
+  "mode": "mock",
+  "k_candidates": 5,
+  "selection_rule": "Chọn ứng viên có số bài đạt cao nhất trên val (nếu hòa chọn ứng viên đầu tiên).",
+  "val_scores": [
+    {
+      "candidate": "s2_cand_1",
+      "passed": 29,
+      "total": 40,
+      "pass_rate": 0.725
+    },
+    {
+      "candidate": "s2_cand_2",
+      "passed": 24,
+      "total": 40,
+      "pass_rate": 0.6
+    },
+    {
+      "candidate": "s2_cand_3",
+      "passed": 28,
+      "total": 40,
+      "pass_rate": 0.7
+    },
+    {
+      "candidate": "s2_cand_4",
+      "passed": 24,
+      "total": 40,
+      "pass_rate": 0.6
+    },
+    {
+      "candidate": "s2_cand_5",
+      "passed": 27,
+      "total": 40,
+      "pass_rate": 0.675
+    }
+  ],
+  "selected_candidate": "s2_cand_1",
+  "selected_val_score": {
+    "passed": 29,
+    "total": 40,
+    "pass_rate": 0.725
+  },
+  "selected_val_b_score": {
+    "passed": 10,
+    "total": 20,
+    "pass_rate": 0.5
+  },
+  "winners_curse_simulation": {
+    "true_rate": 0.6,
+    "mean_best": 0.69013,
+    "trials": 5000
+  },
+  "note": "Điểm chọn tốt nhất trên val bị lạc quan hơn so với kiểm tra độc lập trên val_b, minh họa hiệu ứng winner's curse (tương tự mô phỏng 5 ứng viên tỷ lệ thật 60% cho kỳ vọng best ~68,9%)."
+}
