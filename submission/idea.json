@@ -1,0 +1,12 @@
+{
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Agent chỉ sửa đường đi thông thường nhưng bỏ sót hợp đồng đầu vào rỗng và kích thước không dương. Ba tác vụ dev trong cụm cùng trượt edge_empty dù test visible đều đạt.",
+  "lesson": "When chunking items into batches, validate that items is non-empty and size is positive (raising ValueError otherwise). Iterate across the full length of items so the final partial batch is preserved.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 10,
+  "predicted_token_change_pct": 8
+}
