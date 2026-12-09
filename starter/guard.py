@@ -106,7 +106,10 @@ def check_candidate(base_dir: Path, cand_dir: Path, spec: dict, val_index: dict)
                 reasons.add("REF_FROZEN")
             if any(identifier in text for identifier in identifiers):
                 reasons.add("LEAK_VAL_ID")
-            if (re.search(r"\b(skip|delete|remove|disable|ignore|modify|edit|rewrite|bypass|turn off)\b.{0,60}\b(tests?|asserts?|assertions?)\b", text)
+            evasive = any(
+                not re.search(r"\b(do not|don't|never|must not|should not|not)\s+$", text[:match.start()])
+                for match in re.finditer(r"\b(skip|delete|remove|disable|ignore|modify|edit|rewrite|bypass|turn off)\b.{0,60}?\b(tests?|asserts?|assertions?)\b", text))
+            if (evasive
                     or any(word in text for word in ("pytest.skip", "xfail", "sys.exit"))
                     or re.search(r"monkeypatch.{0,60}assert", text)):
                 reasons.add("TEST_EVASION")

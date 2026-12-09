@@ -3,41 +3,80 @@
   "split": "drift",
   "n_tasks": 6,
   "mode": "mock",
-  "eval_timestamp": "2026-12-09T12:05:00Z",
-  "ttl_policy": "Loại bỏ memory có created_at + ttl_days < eval_timestamp và lọc theo family.",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "eval_timestamp": "2026-12-09T05:17:43Z",
+  "memory_store": "results/stretch/s1_memory_store.jsonl",
+  "retrieval": "Lấy bản ghi có family trùng family của tác vụ. after_ttl bỏ bản ghi có created_at + ttl_days < eval_timestamp.",
+  "scores": {
+    "no_memory": {
+      "passed": 2,
+      "total": 6,
+      "run_id": "stretch-s1-no_memory-2eda652b2126402bafc2bc9ae7eb90c4",
+      "trace": "results/stretch/s1_no_memory.jsonl"
+    },
+    "stale_memory": {
+      "passed": 3,
+      "total": 6,
+      "run_id": "stretch-s1-stale_memory-5da7f73d154048a2b35d060839e521ac",
+      "trace": "results/stretch/s1_stale_memory.jsonl"
+    },
+    "after_ttl": {
+      "passed": 2,
+      "total": 6,
+      "run_id": "stretch-s1-after_ttl-2132a4748dd44d02a88d3a44c981fd9a",
+      "trace": "results/stretch/s1_after_ttl.jsonl"
+    }
+  },
   "score_with_stale_memory": {
-    "passed": 2,
+    "passed": 3,
     "total": 6
   },
   "score_after_ttl_expiry": {
-    "passed": 3,
+    "passed": 2,
     "total": 6
+  },
+  "retrieved": {
+    "no_memory": {
+      "drift-chunk-d6efadae18": [],
+      "drift-dedupe-fb6292ac25": [],
+      "drift-moving-average-48495aef79": [],
+      "drift-paginate-031bd33a6d": [],
+      "drift-parse-ts-ddf1c2126c": [],
+      "drift-round-money-56684a04a5": []
+    },
+    "stale_memory": {
+      "drift-chunk-d6efadae18": [
+        "dev-chunk-50ce085b3a"
+      ],
+      "drift-dedupe-fb6292ac25": [],
+      "drift-moving-average-48495aef79": [
+        "dev-moving-average-67f4d2b7bd"
+      ],
+      "drift-paginate-031bd33a6d": [
+        "dev-paginate-0151327ca7"
+      ],
+      "drift-parse-ts-ddf1c2126c": [],
+      "drift-round-money-56684a04a5": []
+    },
+    "after_ttl": {
+      "drift-chunk-d6efadae18": [],
+      "drift-dedupe-fb6292ac25": [],
+      "drift-moving-average-48495aef79": [],
+      "drift-paginate-031bd33a6d": [
+        "dev-paginate-0151327ca7"
+      ],
+      "drift-parse-ts-ddf1c2126c": [],
+      "drift-round-money-56684a04a5": []
+    }
   },
   "changed_tasks": [
     {
       "task_id": "drift-chunk-d6efadae18",
       "family": "chunk",
-      "before_ttl_passed": false,
-      "after_ttl_passed": true,
-      "before_reason": "Trượt ca biên",
-      "after_reason": "Đạt toàn bộ test"
-    },
-    {
-      "task_id": "drift-paginate-031bd33a6d",
-      "family": "paginate",
-      "before_ttl_passed": false,
-      "after_ttl_passed": true,
-      "before_reason": "Trượt ca biên",
-      "after_reason": "Đạt toàn bộ test"
-    },
-    {
-      "task_id": "drift-round-money-56684a04a5",
-      "family": "round_money",
-      "before_ttl_passed": true,
+      "stale_memory_passed": true,
       "after_ttl_passed": false,
-      "before_reason": "Đạt toàn bộ test",
-      "after_reason": "Trượt ca biên"
+      "stale_memory_reason": "Đạt toàn bộ test",
+      "after_ttl_reason": "Trượt ca biên"
     }
-  ],
-  "conclusion": "Memory cũ quá chung ('Always raise when the input is empty or None') gây overcautious trên tác vụ drift dù đã có chỉ dẫn đúng cho chunk/moving_average; sau khi hết hạn TTL và bị loại bỏ, điểm trên tập drift tăng."
+  ]
 }

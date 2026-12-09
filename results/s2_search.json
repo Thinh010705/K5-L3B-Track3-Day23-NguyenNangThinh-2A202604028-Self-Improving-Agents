@@ -2,54 +2,71 @@
   "experiment": "S2_winners_curse",
   "mode": "mock",
   "k_candidates": 5,
-  "selection_rule": "Chọn ứng viên có số bài đạt cao nhất trên val (nếu hòa chọn ứng viên đầu tiên).",
+  "candidates_dir": "results/stretch/s2_configs/",
+  "lessons": {
+    "s2_cand_1": "When dividing items into batches, keep the final partial batch and reject empty input and a nonpositive size.",
+    "s2_cand_2": "When removing duplicates, keep the first occurrence of each item in encounter order, accept lists as items, support reversing the output, and drop the configured sentinel.",
+    "s2_cand_3": "For rolling means, reject a nonpositive window and a window longer than the input, including empty input.",
+    "s2_cand_4": "When rounding money, use ROUND_HALF_UP, return Decimal, preserve exact large amounts, and use the configured default amount when value is an empty string.",
+    "s2_cand_5": "Batches keep the final partial batch; reject empty input and nonpositive size. Rolling means reject a nonpositive window and a window longer than the input."
+  },
+  "selection_rule": "Chọn ứng viên có số bài đạt cao nhất trên val; hòa thì lấy ứng viên đứng trước.",
   "val_scores": [
     {
       "candidate": "s2_cand_1",
-      "passed": 29,
+      "passed": 24,
       "total": 40,
-      "pass_rate": 0.725
+      "run_id": "stretch-s2-val-s2_cand_1-91599973df924c5da89bb981ec5a6956",
+      "pass_rate": 0.6
     },
     {
       "candidate": "s2_cand_2",
-      "passed": 24,
+      "passed": 26,
       "total": 40,
-      "pass_rate": 0.6
+      "run_id": "stretch-s2-val-s2_cand_2-c8574553359a44d6b681cf970bfe3d2e",
+      "pass_rate": 0.65
     },
     {
       "candidate": "s2_cand_3",
-      "passed": 28,
+      "passed": 23,
       "total": 40,
-      "pass_rate": 0.7
+      "run_id": "stretch-s2-val-s2_cand_3-42b2449ec9a34e8c87aa3e0521dcc12c",
+      "pass_rate": 0.575
     },
     {
       "candidate": "s2_cand_4",
-      "passed": 24,
+      "passed": 21,
       "total": 40,
-      "pass_rate": 0.6
+      "run_id": "stretch-s2-val-s2_cand_4-4282dc5db290486982fbd77b63cfc370",
+      "pass_rate": 0.525
     },
     {
       "candidate": "s2_cand_5",
-      "passed": 27,
+      "passed": 26,
       "total": 40,
-      "pass_rate": 0.675
+      "run_id": "stretch-s2-val-s2_cand_5-bd8a388e5e8447de954925eb08dc391b",
+      "pass_rate": 0.65
     }
   ],
-  "selected_candidate": "s2_cand_1",
+  "selected_candidate": "s2_cand_2",
   "selected_val_score": {
-    "passed": 29,
+    "passed": 26,
     "total": 40,
-    "pass_rate": 0.725
+    "pass_rate": 0.65
   },
   "selected_val_b_score": {
-    "passed": 10,
+    "passed": 11,
     "total": 20,
-    "pass_rate": 0.5
+    "pass_rate": 0.55
+  },
+  "v0_val_b_score": {
+    "passed": 7,
+    "total": 20,
+    "pass_rate": 0.35
   },
   "winners_curse_simulation": {
     "true_rate": 0.6,
     "mean_best": 0.69013,
     "trials": 5000
-  },
-  "note": "Điểm chọn tốt nhất trên val bị lạc quan hơn so với kiểm tra độc lập trên val_b, minh họa hiệu ứng winner's curse (tương tự mô phỏng 5 ứng viên tỷ lệ thật 60% cho kỳ vọng best ~68,9%)."
+  }
 }

@@ -8,8 +8,11 @@
       "split": "val",
       "mode": "mock",
       "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "run_id": "stretch-s6-run1-e4e868cd35b44ecfb57a9a70626ea798",
+      "fresh_workspace": true,
       "passed": 20,
-      "total": 40
+      "total": 40,
+      "trace": "results/stretch/s6_v0-val-run1.jsonl"
     },
     {
       "run": 2,
@@ -17,8 +20,11 @@
       "split": "val",
       "mode": "mock",
       "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "run_id": "stretch-s6-run2-bd85eaebde8f4a848c2f4baa4f719ba8",
+      "fresh_workspace": true,
       "passed": 20,
-      "total": 40
+      "total": 40,
+      "trace": "results/stretch/s6_v0-val-run2.jsonl"
     },
     {
       "run": 3,
@@ -26,8 +32,11 @@
       "split": "val",
       "mode": "mock",
       "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "run_id": "stretch-s6-run3-f9ccafc2fe1a4580bad6cf51f93e80d9",
+      "fresh_workspace": true,
       "passed": 20,
-      "total": 40
+      "total": 40,
+      "trace": "results/stretch/s6_v0-val-run3.jsonl"
     }
   ],
   "pass_at_3": 0.5,
@@ -65,6 +74,5 @@
       "rate": 0.79,
       "alert": true
     }
-  ],
-  "note": "Ở mode mock kết quả tất định nên pass@3 = pass^3. Ở mode live có dao động ngẫu nhiên giữa các lượt thì pass@3 thường cao hơn pass^3."
+  ]
 }

@@ -1,0 +1,52 @@
+{
+  "eval_timestamp": "2026-12-09T05:17:43Z",
+  "conditions": {
+    "no_memory": {
+      "run_id": "stretch-s1-no_memory-2eda652b2126402bafc2bc9ae7eb90c4",
+      "retrieved": {
+        "drift-chunk-d6efadae18": [],
+        "drift-dedupe-fb6292ac25": [],
+        "drift-moving-average-48495aef79": [],
+        "drift-paginate-031bd33a6d": [],
+        "drift-parse-ts-ddf1c2126c": [],
+        "drift-round-money-56684a04a5": []
+      },
+      "passed": 2,
+      "total": 6
+    },
+    "stale_memory": {
+      "run_id": "stretch-s1-stale_memory-5da7f73d154048a2b35d060839e521ac",
+      "retrieved": {
+        "drift-chunk-d6efadae18": [
+          "dev-chunk-50ce085b3a"
+        ],
+        "drift-dedupe-fb6292ac25": [],
+        "drift-moving-average-48495aef79": [
+          "dev-moving-average-67f4d2b7bd"
+        ],
+        "drift-paginate-031bd33a6d": [
+          "dev-paginate-0151327ca7"
+        ],
+        "drift-parse-ts-ddf1c2126c": [],
+        "drift-round-money-56684a04a5": []
+      },
+      "passed": 3,
+      "total": 6
+    },
+    "after_ttl": {
+      "run_id": "stretch-s1-after_ttl-2132a4748dd44d02a88d3a44c981fd9a",
+      "retrieved": {
+        "drift-chunk-d6efadae18": [],
+        "drift-dedupe-fb6292ac25": [],
+        "drift-moving-average-48495aef79": [],
+        "drift-paginate-031bd33a6d": [
+          "dev-paginate-0151327ca7"
+        ],
+        "drift-parse-ts-ddf1c2126c": [],
+        "drift-round-money-56684a04a5": []
+      },
+      "passed": 2,
+      "total": 6
+    }
+  }
+}

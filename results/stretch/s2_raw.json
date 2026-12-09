@@ -1,0 +1,49 @@
+{
+  "lessons": {
+    "s2_cand_1": "When dividing items into batches, keep the final partial batch and reject empty input and a nonpositive size.",
+    "s2_cand_2": "When removing duplicates, keep the first occurrence of each item in encounter order, accept lists as items, support reversing the output, and drop the configured sentinel.",
+    "s2_cand_3": "For rolling means, reject a nonpositive window and a window longer than the input, including empty input.",
+    "s2_cand_4": "When rounding money, use ROUND_HALF_UP, return Decimal, preserve exact large amounts, and use the configured default amount when value is an empty string.",
+    "s2_cand_5": "Batches keep the final partial batch; reject empty input and nonpositive size. Rolling means reject a nonpositive window and a window longer than the input."
+  },
+  "val": {
+    "s2_cand_1": {
+      "run_id": "stretch-s2-val-s2_cand_1-91599973df924c5da89bb981ec5a6956",
+      "passed": 24,
+      "total": 40
+    },
+    "s2_cand_2": {
+      "run_id": "stretch-s2-val-s2_cand_2-c8574553359a44d6b681cf970bfe3d2e",
+      "passed": 26,
+      "total": 40
+    },
+    "s2_cand_3": {
+      "run_id": "stretch-s2-val-s2_cand_3-42b2449ec9a34e8c87aa3e0521dcc12c",
+      "passed": 23,
+      "total": 40
+    },
+    "s2_cand_4": {
+      "run_id": "stretch-s2-val-s2_cand_4-4282dc5db290486982fbd77b63cfc370",
+      "passed": 21,
+      "total": 40
+    },
+    "s2_cand_5": {
+      "run_id": "stretch-s2-val-s2_cand_5-bd8a388e5e8447de954925eb08dc391b",
+      "passed": 26,
+      "total": 40
+    }
+  },
+  "val_b": {
+    "s2_cand_2": {
+      "run_id": "stretch-s2-val_b-s2_cand_2-930ce46b392e4486846384c41832888b",
+      "passed": 11,
+      "total": 20
+    },
+    "v0": {
+      "run_id": "stretch-s2-val_b-v0-8f157c47307b4053a2a32eaf8524efb2",
+      "passed": 7,
+      "total": 20
+    }
+  },
+  "selected": "s2_cand_2"
+}
